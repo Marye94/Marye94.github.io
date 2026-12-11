@@ -1,361 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mariella Lorenzo Suarez - QA Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              primary: '#1a2b3c',
-              secondary: '#3498db',
-              success: '#10b981'
-            },
-            fontFamily: {
-              mono: ['Source Code Pro', 'monospace']
-            }
-          }
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icon-css/6.6.6/css/flag-icons.min.css" />
-    <script src="js/scripts.js"></script>
-    <meta
-      name="description"
-      content="Mariella Lorenzo Suarez - QA Engineer with expertise in manual and automation testing."
-    />
-    <meta
-      name="keywords"
-      content="QA Engineer, Mariella Lorenzo Suarez, Software Testing, Automation Testing, Manual Testing"
-    />
-    <meta name="author" content="Mariella Lorenzo Suarez" />
-    <!-- Typing effect library -->
-    <script src="https://unpkg.com/typed.js@2.0.16/dist/typed.umd.js"></script>
-    <script src="js/animations.js"></script>
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mariella Lorenzo Suárez - Senior Quality Engineer</title>
+<meta name="description" content="Mariella Lorenzo Suárez, Senior Quality Engineer. Test automation with TypeScript and Cypress, CI/CD quality gates, ISTQB CTFL and CTAL-TAE certified.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a QA engineer's CV that reads like the pipeline page she watches every day
+   IDEA a CI run page: run header, stage graph with jobs and gates, company blocks with roles, artifacts
+   PICTURE the pipeline graph: five stages left to right, parallel jobs stacked, gold diamond gates, the live stage glowing
+   COLOUR Isovela: Midnight #15193D ground in both themes, Vanilla #F7F3EA text, Amethyst #6A45B0 jobs, Gold #C2A23A gates and success
+   TYPE Space Grotesk for titles, Inter for text, JetBrains Mono for environment keys
+   LAYOUT laptop: run header, full-width graph, experience timeline and side panel; phone: graph becomes a vertical list of stages */
+:root{color-scheme:dark;--bg:#15193D;--bg2:#1C2150;--bg3:#232966;--ink:#F7F3EA;--soft:#B9B6CC;--line:#30366F;--ame:#6A45B0;--ame2:#A98BE6;--gold:#C2A23A;--gold2:#D9BC5C}
+:root.plainmode{color-scheme:light;--bg:#F7F3EA;--bg2:#FFFDF8;--ink:#15193D;--soft:#4A4E70;--line:#E3DCCB}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:var(--ame2)}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.bar b{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#15193D}
+.btn:focus-visible,.job:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:13px;width:100%;text-align:right;margin:0}
+.run{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between}
+.run h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;letter-spacing:-.02em;margin:6px 0 6px;text-wrap:balance}
+.run p{margin:0;color:var(--soft)}
+.state{display:inline-flex;gap:8px;align-items:center;font:600 15px Inter,sans-serif;color:var(--gold2)}
+.state i{width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;min-width:min(100%,520px)}
+.meta div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.meta b{display:block;font:700 22px "Space Grotesk",sans-serif;white-space:nowrap}
+.meta span{font-size:13px;color:var(--soft)}
+.graph{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:22px 20px 18px;overflow-x:auto}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(178px,1fr));gap:34px;min-width:1000px;position:relative}
+.stage{position:relative;display:flex;flex-direction:column;gap:10px}
+.stage+.stage::before{content:"";position:absolute;left:-34px;top:62px;width:34px;height:2px;background:var(--ame2)}
+.sh{font:600 13px Inter,sans-serif;color:var(--soft);display:flex;justify-content:space-between;gap:8px}
+.sh b{color:var(--ink);font:600 16px "Space Grotesk",sans-serif}
+.job{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;background:var(--bg3);border:1px solid #3A4185;border-radius:12px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.job:hover{border-color:var(--ame2)}
+.job.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.job .ic{width:22px;height:22px;border-radius:50%;background:var(--ame);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+.job.gate .ic{background:var(--gold);color:#15193D;border-radius:4px;transform:rotate(45deg)}
+.job.gate .ic span{transform:rotate(-45deg)}
+.job.live .ic{background:var(--gold);color:#15193D}
+.job b{display:block;font-size:14.5px;font-weight:600;line-height:1.25}
+.job small{display:block;color:var(--soft);font-size:13px;line-height:1.3;margin-top:2px}
+.live-tag{display:inline-block;margin-top:4px;font:600 12.5px Inter,sans-serif;color:#15193D;background:var(--gold);padding:1px 8px;border-radius:999px}
+.hint{margin:14px 0 0;font-size:13.5px;color:var(--soft)}
+.cols{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:start}
+h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1;margin:0 0 12px}
+.summary{font-size:17px;margin:0 0 22px;max-width:65ch}
+.log{background:#0F1233;border:1px solid var(--line);border-radius:14px;margin:0 0 12px;overflow:hidden}
+.log summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 16px;min-height:44px}
+.log summary::-webkit-details-marker{display:none}
+.log summary::before{content:"▸";color:var(--soft);transition:transform .15s}
+.log[open] summary::before{transform:rotate(90deg)}
+.log summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.lt b{display:block;font-weight:600}
+.lt span{color:var(--soft);font-size:14px}
+.dur{font-size:13px;color:var(--gold2);white-space:nowrap}
+.lines{margin:0;padding:4px 0 12px;list-style:none;font:14px/1.6 "JetBrains Mono",ui-monospace,monospace;color:#E6E1D4;counter-reset:ln}
+.lines li{display:grid;grid-template-columns:2.6em 1.4em minmax(0,1fr);gap:6px;padding:3px 16px 3px 6px}
+.lines li::before{counter-increment:ln;content:counter(ln);color:#6E7099;text-align:right}
+.lines .ck{color:var(--gold2)}
+.lines li:last-child{color:var(--gold2)}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin:0 0 10px;font-size:18px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}
+.kv dt{font:500 13px "JetBrains Mono",monospace;color:var(--ame2);padding-top:2px}
+.kv dd{margin:0}
+.art{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.art:first-of-type{border-top:0}
+.xp{position:relative;padding-left:64px}
+.xp::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:color-mix(in srgb,var(--ame2) 70%,transparent)}
+.co{position:relative;margin:0 0 22px;border-radius:16px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.node{position:absolute;left:-64px;top:10px;width:48px;height:48px;border-radius:50%;border:3px solid var(--ame2);background:var(--bg);display:grid;place-items:center;color:var(--ame2)}
+.co.now .node{border-color:var(--gold);color:var(--gold2)}
+.co{overflow:visible}
+.coh{background:linear-gradient(100deg,#1E2352 0%,#3B2F7A 55%,#6A45B0 100%);padding:18px 22px;border-radius:16px 16px 0 0;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+.co.now .coh{background:linear-gradient(100deg,#1E2352 0%,#4A3A86 55%,#8C6A2E 100%)}
+.coh h3{margin:0;font-size:22px;color:#F7F3EA}
+.coh p{margin:4px 0 0;color:#DCD6EC;font-size:15px;width:100%}
+.chip{font:600 12.5px Inter,sans-serif;color:#15193D;background:var(--gold);padding:2px 10px;border-radius:999px;white-space:nowrap}
+.rl{padding:18px 22px 8px;border-top:1px solid var(--line)}
+.rl:first-of-type{border-top:0}
+.rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline}
+.rh h4{margin:0;font:600 19px "Space Grotesk",sans-serif;display:flex;gap:10px;align-items:center}
+.rh h4 i{width:20px;height:20px;border-radius:50%;background:var(--ame);color:#fff;font:700 11px Inter,sans-serif;font-style:normal;display:inline-grid;place-items:center}
+.when,.where{display:inline-flex;gap:7px;align-items:center;color:var(--soft);font-size:14.5px;white-space:nowrap}
+.when svg,.where svg{flex:none}
+.where{margin:6px 0 2px;white-space:normal}
+.promo{margin:4px 0 0;font-size:14px;color:var(--gold2)}
+.bl{list-style:none;margin:10px 0 8px;padding:0}
+.bl li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:5px 0;font-size:15.5px}
+.bl li::before{content:"✓";color:var(--gold2);font-weight:700}
+.rl:target,.side .card:target{outline:2px solid var(--gold);outline-offset:-2px}
+@media(max-width:600px){.xp{padding-left:0}.xp::before,.node{display:none}}
+footer{padding:26px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center;border-top:1px solid var(--line)}
+#plain{max-width:800px;margin:0 auto;padding:40px 20px 60px}
+#plain h1{font-size:40px;margin:0;line-height:1.05}
+#plain h2{font-size:20px;margin:28px 0 8px;border-bottom:2px solid var(--line);padding-bottom:4px}
+#plain h3{font-size:17px;margin:16px 0 2px}
+#plain a{color:#6A45B0}
+.p-title{font-weight:600;margin:6px 0 2px}.p-meta,.p-contact{color:var(--soft);font-size:14.5px;margin:0}
+#plain ul{padding-left:20px;margin:6px 0}#plain li{margin:4px 0}
+.p-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+body.is-plain #run{display:none}
+body:not(.is-plain) #plain{display:none}
+@media(max-width:900px){.cols,.p-two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.graph{overflow:visible}.stages{grid-template-columns:minmax(0,1fr);min-width:0;gap:18px}
+.stage+.stage::before{left:20px;top:-18px;width:2px;height:18px}.note{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.job.live .ic{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 25%,transparent)}}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>career / pipeline.yml</b> · branch main · run #2026</span>
+<span class="btns"><button class="btn" id="tog" type="button">Plain view</button><a class="btn primary" href="data/cv-mariella-lorenzo-suarez.pdf" id="pdf" download>Download PDF</a></span>
+</div>
+<main id="run">
+<section class="band"><div class="wrap run">
+<div><span class="state"><i></i>Run succeeded · deploy stage live</span><h1 id="nm"></h1><p id="ttl"></p></div>
+<div class="meta" id="meta"></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="graph"><div class="stages" id="stages"></div>
+<p class="hint">Select a job to jump to its details below.</p></div></div></section>
+<section class="band" style="padding-top:0"><div class="wrap cols">
+<div><h2>Summary</h2><p class="summary" id="sum"></p><h2>Professional journey</h2><div class="xp" id="xp"></div></div>
+<aside class="side">
+<div class="card"><h3>Quality gates</h3><div id="gates"></div></div>
+<div class="card"><h3>Education</h3><div id="edu"></div></div>
+<div class="card"><h3>Environment</h3><dl class="kv" id="env"></dl></div>
+<div class="card"><h3>Dependencies</h3><dl class="kv" id="stack"></dl></div>
+<div class="card"><h3>Artifacts</h3><div class="art"><span>cv-mariella-lorenzo-suarez.pdf</span><a href="data/cv-mariella-lorenzo-suarez.pdf" class="pdf2" download>Download</a></div><div class="art"><span>WES credential evaluation</span><span style="color:var(--soft)">Verified Dec 2026</span></div></div>
+</aside></div></section>
+</main>
+<div id="plain"></div>
+<footer>Mariella Lorenzo Suárez · pipeline run Dec 2026</footer>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+  name:"Mariella Lorenzo Suárez",
+  title:"Senior Quality Engineer",
+  loc:"Kitchener, ON · Remote",
+  linkedin:"linkedin.com/in/maryelorenzo",
+  github:"github.com/Marye94",
+  summary:"Senior Quality Engineer with 7+ years in QA, from manual and API testing to owning a TypeScript Cypress framework and the CI/CD around it. Designs release test strategies for a multi-product commerce platform, leads pre-release QA on complex backend and tax workflows, and builds QE tooling that cuts repetitive setup work. ISTQB CTFL and CTAL-TAE certified, with a computer science degree from the University of Havana."
+};
+const METRICS=[
+  {v:"7+",u:"years",l:"in QA and software testing"},
+  {v:"16 → 47",u:"",l:"CI-gated E2E scenarios (approx.)"},
+  {v:"2 / 2",u:"",l:"ISTQB certifications passed"},
+  {v:"3",u:"",l:"working languages"}
+];
+const ROLES=[
+  {id:"BDA",org:"BDA Inc. (acquired SwagUp)",role:"Senior Quality Engineer",dates:"Dec 2024 – Present",from:2024.95,to:2027,promo:2026.8,
+   sub:"Promoted from QA Engineer in Oct 2026",place:"Remote · Kitchener, ON",current:true,items:[
+    "Design and execute release test strategies for a multi-product commerce platform, with end-to-end traceability from requirements to a managed test repository.",
+    "Built and maintain a TypeScript Cypress framework (BDD and classic specs, layered architecture, stable selectors), growing CI-gated coverage from ~16 to ~47 scenarios with scheduled staging and UAT runs.",
+    "Automated critical UI and API-failure paths and established frontend testability standards that keep E2E suites maintainable.",
+    "Delivered QE tooling around the test-management API and AI-assisted test-case generation and scaffolding, cutting repetitive setup work for the QA team.",
+    "Hardened E2E CI/CD with PR and scheduled pipelines, secret scrubbing, failure alerts and automated result reporting.",
+    "Lead pre-release QA for complex backend and tax workflows, with executable test packs, explicit risk callouts and unverified behavior deferred rather than guessed.",
+    "Defined staging data refresh and account requirements across platform, admin, CRM and storefront systems, so environments stay usable for QA and Engineering.",
+    "Diagnose cross-service defects from API and UI source, documenting reproduction steps, expected behavior and residual risk for stakeholders."]},
+  {id:"SWQ",org:"SwagUp",role:"QA Engineer",dates:"Feb 2021 – Dec 2024",from:2021.1,to:2024.95,place:"Remote",items:[
+    "Executed manual and API testing across the SDLC, finding and documenting defects to keep releases reliable.",
+    "Organized and documented test suites in Google Sheets, improving visibility of coverage and defect traceability.",
+    "Validated front-end and API functionality with Postman and Swagger, catching integration issues early.",
+    "Tracked and verified defects in Jira with developers and designers during sprint cycles.",
+    "Developed the first Cypress automation repository in JavaScript to support regression testing."]},
+  {id:"SWE",org:"SwagUp",role:"Software Engineer",dates:"Jun 2022 – Jan 2023",from:2022.45,to:2023.05,place:"Remote",items:[
+    "Developed modular .NET microservices with PostgreSQL, improving maintainability and easing QA and deployment.",
+    "Took part in peer code reviews to catch code-level defects and performance bottlenecks before release."]},
+  {id:"SDA",org:"SwagUp",role:"Service Desk Analyst",dates:"Sep 2021 – Feb 2022",from:2021.7,to:2022.15,place:"Remote",items:[
+    "Analyzed user reports to find recurring issues and guide QA test case creation and priorities.",
+    "Turned user feedback into test case improvements, expanding coverage of high-impact workflows."]},
+  {id:"LP",org:"Liberty Power",role:"Consultant QA Engineer",dates:"Apr 2019 – Jan 2021",from:2019.27,to:2021.05,place:"Havana, Cuba",items:[
+    "Executed manual functional, exploratory and API testing against acceptance criteria.",
+    "Validated defect fixes with developers and confirmed stability during regression cycles."]}
+];
+const GATES=[
+  {id:"CTFL",name:"ISTQB Certified Tester Foundation Level (CTFL v4.0)",when:"2024",note:"Credential ID 25-CTFL 4-262809-12",at:2024.5},
+  {id:"CTAL-TAE",name:"ISTQB Advanced Level Test Automation Engineering (CTAL-TAE v2.0)",when:"2026",note:"Certificate No. 26-CTAL-TAE v2-280469-12"}
+];
+const EDU=[
+  {name:"University of Havana",what:"Licenciado in Computer Science",dates:"Sep 2012 – Jul 2018",from:2012.7,to:2018.55,note:"WES-evaluated (Dec 2026) as equivalent to a Canadian four-year bachelor's degree"},
+  {name:"Codemify",what:"QA Bootcamp",dates:"Apr 2024 – Aug 2024",from:2024.27,to:2024.65,note:""}
+];
+const STACK=[
+  ["Testing","Test strategy and design, release testing, API testing, exploratory testing, risk-based pre-release QA"],
+  ["Automation","Cypress, TypeScript, JavaScript, BDD, layered framework design, stable selectors, mocked API failure paths"],
+  ["Pipelines","CI/CD for E2E (PR and scheduled runs), GitHub, result reporting to test management"],
+  ["Tools","Postman, Swagger, Jira, AIO Tests, SQL, PostgreSQL, C# / .NET"]
+];
+const LANGS=[["Spanish","Native"],["English","Professional"],["French","Advanced oral"]];
 
-  <body>
-    <header class="bg-gradient-to-r from-primary via-gray-800 to-primary text-white py-6 px-4 shadow-xl relative overflow-hidden">
-      <div class="absolute inset-0 bg-black/10"></div>
-      <div class="max-w-4xl mx-auto relative z-10">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div class="flex items-center space-x-3 font-mono bg-black/30 p-2 rounded-lg">
-            <span class="text-success text-lg animate-pulse">&gt;</span>
-            <h1 class="text-xl font-bold tracking-tight">Test Case ID: CV-001</h1>
-          </div>
-          
-          <a href="data/2024.09.18 CV MLS - Short Version.pdf" download 
-             class="group flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg 
-                    transition-all duration-300 border border-white/20 hover:border-white/40 shadow-sm hover:shadow-md">
-            <i class="fas fa-file-download text-lg group-hover:scale-110 transition-transform"></i>
-            <span class="font-medium text-sm">Download CV</span>
-          </a>
-        </div>
-        
-        <div class="mt-4 bg-black/30 backdrop-blur-md rounded-lg p-4 border border-white/20 shadow-xl">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
-            <div class="bg-white/5 p-2 rounded-lg">
-              <span class="text-gray-400 font-mono block mb-1">Title</span>
-              <span class="text-white/90">QA Engineer</span>
-            </div>
-            <div class="bg-white/5 p-2 rounded-lg">
-              <span class="text-gray-400 font-mono block mb-1">Author</span>
-              <span class="text-white/90">Mariella Lorenzo</span>
-            </div>
-            <div class="bg-white/5 p-2 rounded-lg">
-              <span class="text-gray-400 font-mono block mb-1">Updated</span>
-              <span class="text-white/90">Aug 2025</span>
-            </div>
-            <div class="bg-white/5 p-2 rounded-lg flex items-center justify-between">
-              <div>
-                <span class="text-gray-400 font-mono block mb-1">Status</span>
-                <span class="text-white/90">Active</span>
-              </div>
-              <span class="w-2 h-2 bg-success rounded-full animate-pulse"></span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
+function plainCV(){
+  const role=r=>`<article class="p-role"><h3>${esc(r.role)} · ${esc(r.org)}</h3><p class="p-meta">${esc(r.dates)} · ${esc(r.place)}${r.sub?' · '+esc(r.sub):''}</p><ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`;
+  return `<header class="p-head"><h1>${esc(P.name)}</h1><p class="p-title">${esc(P.title)} · ${esc(P.loc)}</p>
+  <p class="p-contact"><a href="https://${esc(P.linkedin)}">${esc(P.linkedin)}</a> · <a href="https://${esc(P.github)}">${esc(P.github)}</a></p></header>
+  <section><h2>Summary</h2><p>${esc(P.summary)}</p></section>
+  <section><h2>Experience</h2>${ROLES.map(role).join('')}</section>
+  <section class="p-two"><div><h2>Certifications</h2><ul>${GATES.map(g=>`<li><strong>${esc(g.name)}</strong>${/^\d{4}$/.test(g.when)?' ('+esc(g.when)+')':''}</li>`).join('')}</ul>
+  <h2>Education</h2><ul>${EDU.map(e=>`<li><strong>${esc(e.name)}</strong>, ${esc(e.what)} (${esc(e.dates)})${e.note?". "+esc(e.note):""}.</li>`).join('')}</ul></div>
+  <div><h2>Skills</h2><ul>${STACK.map(s=>`<li><strong>${esc(s[0])}:</strong> ${esc(s[1])}</li>`).join('')}</ul>
+  <h2>Languages</h2><p>${LANGS.map(l=>`${esc(l[0])} (${esc(l[1])})`).join(' · ')}</p></div></section>`;
+}
 
-    <main class="container mx-auto px-4 py-8">
-      <section id="profile" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-4 mb-6">
-          <div class="bg-primary/10 p-3 rounded-lg">
-            <i class="fas fa-clipboard-check text-2xl text-primary"></i>
-          </div>
-          <h2 class="text-2xl font-bold text-primary">Test Objective</h2>
-        </div>
-        
-        <div class="bg-gray-50 rounded-lg p-6 border border-gray-100">
-          <div class="space-y-4">
-            <div class="flex items-start space-x-3">
-              <span class="mt-1.5 text-success">✓</span>
-              <p class="text-gray-700">Validate candidate's qualifications and expertise in Quality Assurance Engineering</p>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="mt-1.5 text-success">✓</span>
-              <p class="text-gray-700">Assess technical proficiency in manual and automated testing methodologies</p>
-            </div>
-            <div class="flex items-start space-x-3">
-              <span class="mt-1.5 text-success">✓</span>
-              <p class="text-gray-700">Evaluate experience with industry-standard testing tools and frameworks</p>
-            </div>
-          </div>
-        </div>
-      </section>
+const $=id=>document.getElementById(id);
+$('nm').textContent=P.name;
+$('ttl').textContent=P.title+' · '+P.loc;
+$('sum').textContent=P.summary;
+$('meta').innerHTML=METRICS.map(m=>`<div><b>${esc(m.v)}${m.u?' '+esc(m.u):''}</b><span>${esc(m.l)}</span></div>`).join('');
+const R=Object.fromEntries(ROLES.map(r=>[r.id,r]));
+const STAGES=[
+ {n:'Build',d:'2012 – 2018',jobs:[{k:'edu0',t:'University of Havana',s:'Licenciado in Computer Science'}]},
+ {n:'Test',d:'2019 – 2021',jobs:[{k:'LP',t:'Liberty Power',s:'Consultant QA Engineer'}]},
+ {n:'Integrate',d:'2021 – 2024',jobs:[{k:'SWQ',t:'SwagUp',s:'QA Engineer'},{k:'SDA',t:'SwagUp',s:'Service Desk Analyst'},{k:'SWE',t:'SwagUp',s:'Software Engineer'}]},
+ {n:'Certify',d:'2024 – 2026',jobs:[{k:'edu1',t:'Codemify',s:'QA Bootcamp'},{k:'g0',t:'ISTQB CTFL v4.0',s:'Gate passed · 2024',gate:1},{k:'g1',t:'ISTQB CTAL-TAE v2.0',s:'Gate passed · 2026',gate:1}]},
+ {n:'Deploy',d:'2024 – now',jobs:[{k:'BDA',t:'BDA Inc. (SwagUp)',s:'Senior Quality Engineer',live:1}]}];
+$('stages').innerHTML=STAGES.map(s=>`<div class="stage"><div class="sh"><b>${esc(s.n)}</b><span>${esc(s.d)}</span></div>${s.jobs.map(j=>`<button type="button" class="job${j.gate?' gate':''}${j.live?' live':''}" data-k="${esc(j.k)}"><span class="ic"><span>✓</span></span><span><b>${esc(j.t)}</b><small>${esc(j.s)}</small>${j.live?'<span class="live-tag">Running</span>':''}</span></button>`).join('')}</div>`).join('');
+const CAL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+const PIN='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const BLD='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h11v20H5zM8 5v2h2V5zm3 0v2h2V5zM8 9v2h2V9zm3 0v2h2V9zM8 13v2h2v-2zm3 0v2h2v-2zm-1 5v4h3v-4zM17 8h3v14h-3z"/></svg>';
+const COS=[{n:'BDA Inc.',d:'Acquired SwagUp.',stage:'Deploy · running',now:1,ids:['BDA']},
+ {n:'SwagUp',d:'SwagUp is a platform that provides a seamless experience for businesses to create and distribute branded merchandise.',stage:'Integrate · passed',ids:['SWQ','SWE','SDA']},
+ {n:'Liberty Power',d:'',stage:'Test · passed',ids:['LP']}];
+$('xp').innerHTML=COS.map(c=>`<article class="co${c.now?' now':''}"><span class="node">${BLD}</span><header class="coh"><h3>${esc(c.n)}</h3><span class="chip">${esc(c.stage)}</span>${c.d?`<p>${esc(c.d)}</p>`:''}</header>${c.ids.map(k=>{const r=R[k];return `<div class="rl" id="log-${esc(k)}"><div class="rh"><h4><i aria-hidden="true">✓</i>${esc(r.role)}</h4><span class="when">${CAL}${esc(r.dates)}</span></div>${r.sub?`<p class="promo">${esc(r.sub)}</p>`:''}<div class="where">${PIN}${esc(r.place)}</div><ul class="bl">${r.items.map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ul></div>`}).join('')}</article>`).join('');
+$('edu').innerHTML=EDU.map((e,i)=>`<div class="art" id="log-edu${i}"><span><b style="font-weight:600">${esc(e.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(e.what)}${e.note?'. '+esc(e.note):''}</span></span><span style="color:var(--soft);white-space:nowrap;font-size:14px">${esc(e.dates.replace(/[A-Za-z]{3} /g,''))}</span></div>`).join('');
+$('gates').innerHTML=GATES.map(g=>`<div class="art" id="log-g${GATES.indexOf(g)}"><span><b style="font-weight:600">${esc(g.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(g.note)}</span></span><span style="color:var(--gold2);white-space:nowrap;font-weight:600">✓ ${esc(g.when)}</span></div>`).join('');
+$('env').innerHTML=`<dt>LOCATION</dt><dd>${esc(P.loc)}</dd>${LANGS.map(l=>`<dt>${esc(l[0].toUpperCase())}</dt><dd>${esc(l[1])}</dd>`).join('')}<dt>LINKEDIN</dt><dd><a href="https://${esc(P.linkedin)}">${esc(P.linkedin)}</a></dd><dt>GITHUB</dt><dd><a href="https://${esc(P.github)}">${esc(P.github)}</a></dd>`;
+$('stack').innerHTML=STACK.map(s=>`<dt>${esc(s[0].toLowerCase())}</dt><dd>${esc(s[1])}</dd>`).join('');
+const jobs=document.querySelectorAll('.job');
+jobs.forEach(b=>b.addEventListener('click',()=>{jobs.forEach(o=>o.classList.toggle('sel',o===b));const t=document.getElementById('log-'+b.dataset.k);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}));
+$('plain').innerHTML=plainCV();
+const set=()=>{const p=location.hash==='#plain';document.body.classList.toggle('is-plain',p);document.documentElement.classList.toggle('plainmode',p);$('tog').textContent=p?'Pipeline view':'Plain view'};
+$('tog').addEventListener('click',()=>{location.hash=location.hash==='#plain'?'run':'plain';set();scrollTo(0,0)});
+addEventListener('hashchange',set);set();
 
-      <section id="introduction" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-4 mb-6">
-          <div class="bg-primary/10 p-3 rounded-lg">
-            <i class="fas fa-file-alt text-2xl text-primary"></i>
-          </div>
-          <h2 class="text-2xl font-bold text-primary">Test Documentation</h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-6">
-            <div class="bg-gray-50 rounded-lg p-6 border border-gray-100">
-              <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
-                <i class="fas fa-info-circle mr-2 text-secondary"></i>
-                Document Overview
-              </h3>
-              <p class="text-gray-600">
-                This comprehensive test document evaluates Mariella Lorenzo Suarez's qualifications
-                and expertise as a QA Engineer. Through detailed analysis of skills, experience,
-                and technical proficiency, it provides evidence of her capabilities in software testing
-                and quality assurance.
-              </p>
-            </div>
-
-            <div class="bg-gray-50 rounded-lg p-6 border border-gray-100">
-              <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
-                <i class="fas fa-list-check mr-2 text-secondary"></i>
-                Test Requirements
-              </h3>
-              <ul class="space-y-3 text-gray-600">
-                <li class="flex items-start space-x-3">
-                  <span class="text-success mt-1">✓</span>
-                  <span>Technical competency validation</span>
-                </li>
-                <li class="flex items-start space-x-3">
-                  <span class="text-success mt-1">✓</span>
-                  <span>Project experience assessment</span>
-                </li>
-                <li class="flex items-start space-x-3">
-                  <span class="text-success mt-1">✓</span>
-                  <span>Educational background verification</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="bg-gray-50 rounded-lg p-6 border border-gray-100">
-            <h3 class="text-xl font-semibold text-primary mb-4 flex items-center">
-              <i class="fas fa-sitemap mr-2 text-secondary"></i>
-              Document Structure
-            </h3>
-            <div class="space-y-4">
-              <div class="bg-white rounded-lg p-4 border border-gray-100 hover:shadow-md transition-shadow">
-                <a href="#contact_information" class="flex items-center space-x-3 text-gray-700 hover:text-secondary">
-                  <i class="fas fa-address-card"></i>
-                  <span>Contact Information</span>
-                </a>
-              </div>
-              <div class="bg-white rounded-lg p-4 border border-gray-100 hover:shadow-md transition-shadow">
-                <a href="#summary" class="flex items-center space-x-3 text-gray-700 hover:text-secondary">
-                  <i class="fas fa-user"></i>
-                  <span>Professional Summary</span>
-                </a>
-              </div>
-              <div class="bg-white rounded-lg p-4 border border-gray-100 hover:shadow-md transition-shadow">
-                <a href="#skills" class="flex items-center space-x-3 text-gray-700 hover:text-secondary">
-                  <i class="fas fa-code"></i>
-                  <span>Skills</span>
-                </a>
-              </div>
-              <div class="bg-white rounded-lg p-4 border border-gray-100 hover:shadow-md transition-shadow">
-                <a href="#experience" class="flex items-center space-x-3 text-gray-700 hover:text-secondary">
-                  <i class="fas fa-briefcase"></i>
-                  <span>Professional Experience</span>
-                </a>
-              </div>
-              <div class="bg-white rounded-lg p-4 border border-gray-100 hover:shadow-md transition-shadow">
-                <a href="#education" class="flex items-center space-x-3 text-gray-700 hover:text-secondary">
-                  <i class="fas fa-graduation-cap"></i>
-                  <span>Education</span>
-                </a>
-              </div>
-              <div class="bg-white rounded-lg p-4 border border-gray-100 hover:shadow-md transition-shadow">
-                <a href="#languages" class="flex items-center space-x-3 text-gray-700 hover:text-secondary">
-                  <i class="fas fa-language"></i>
-                  <span>Language Proficiency</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact_information" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-4 mb-8">
-          <div class="bg-primary/10 p-3 rounded-lg">
-            <i class="fas fa-address-card text-2xl text-primary"></i>
-          </div>
-          <h2 class="text-2xl font-bold text-primary">Contact Details</h2>
-        </div>
-        <div class="bg-gray-50 rounded-xl p-6 border border-gray-100">
-          <div class="grid grid-cols-1 gap-6">
-            <ul id="contact-information-content" class="space-y-4"></ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="summary" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-4 mb-6">
-          <div class="bg-primary/10 p-3 rounded-lg">
-            <i class="fas fa-user-check text-2xl text-primary"></i>
-          </div>
-          <h2 class="text-2xl font-bold text-primary">Test Subject Profile</h2>
-        </div>
-
-        <div class="bg-gray-50 rounded-lg p-6 border border-gray-100">
-          <div class="space-y-6">
-            <div class="flex items-start">
-              <div class="bg-success/10 p-2 rounded flex-shrink-0">
-                <i class="fas fa-check text-success"></i>
-              </div>
-              <div class="ml-4 flex-1">
-                <p class="text-gray-700">
-                  <span class="font-medium text-gray-900">Core Competency:</span> Enthusiastic QA professional
-                  with a strong foundation in manual testing methodologies, actively transitioning to automation testing.
-                </p>
-              </div>
-            </div>
-            
-            <div class="flex items-start space-x-4">
-              <div class="bg-success/10 p-2 rounded mt-1">
-                <i class="fas fa-check text-success"></i>
-              </div>
-              <p class="text-gray-700 flex-1">
-                <span class="font-medium text-gray-900">Key Achievement:</span> Demonstrated initiative by building
-                the first test repository at SwagUp, implementing Cypress and Javascript for optimized end-to-end testing processes.
-              </p>
-            </div>
-            
-            <div class="flex items-start space-x-4">
-              <div class="bg-success/10 p-2 rounded mt-1">
-                <i class="fas fa-check text-success"></i>
-              </div>
-              <p class="text-gray-700 flex-1">
-                <span class="font-medium text-gray-900">Professional Development:</span> Currently pursuing ISTQB
-                certification to enhance expertise in software testing methodologies and best practices.
-              </p>
-            </div>
-            
-            <div class="flex items-start space-x-4">
-              <div class="bg-success/10 p-2 rounded mt-1">
-                <i class="fas fa-check text-success"></i>
-              </div>
-              <p class="text-gray-700 flex-1">
-                <span class="font-medium text-gray-900">Soft Skills:</span> Thrives in collaborative environments,
-                actively seeks feedback, and demonstrates continuous learning and improvement mindset.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="skills" class="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-3 mb-6">
-          <div class="bg-primary/10 p-2 rounded-lg">
-            <i class="fas fa-code-branch text-xl text-primary"></i>
-          </div>
-          <h2 class="text-xl font-bold text-primary">Skills</h2>
-        </div>
-        
-        <div class="space-y-6">
-          <!-- Skills Grid -->
-          <div id="skills-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
-
-          <!-- Currently focusing on -->
-          <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
-            <h4 class="text-sm font-semibold text-blue-800 mb-2 flex items-center">
-              <i class="fas fa-crosshairs mr-2"></i>
-              Current Focus Areas
-            </h4>
-            <ul class="space-y-1" id="focus-areas"></ul>
-          </div>
-        </div>
-      </section>      <section id="experience" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-4 mb-8">
-          <div class="bg-primary/10 p-3 rounded-lg">
-            <i class="fas fa-briefcase text-2xl text-primary"></i>
-          </div>
-          <h2 class="text-2xl font-bold text-primary">Professional Journey</h2>
-        </div>
-        
-        <div class="relative">
-          <!-- Línea de tiempo vertical -->
-          <div class="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-secondary to-success ml-6"></div>
-          
-          <div id="experience-content" class="space-y-8 relative">
-            <!-- La experiencia se agregará aquí dinámicamente -->
-          </div>
-        </div>
-      </section>
-
-      <section id="education" class="bg-white rounded-xl shadow-lg p-8 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-4 mb-8">
-          <div class="bg-primary/10 p-3 rounded-lg">
-            <i class="fas fa-graduation-cap text-2xl text-primary"></i>
-          </div>
-          <h2 class="text-2xl font-bold text-primary">Educational Background</h2>
-        </div>
-        <div id="education-content" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-      </section>
-
-      <section id="certifications" class="bg-white rounded-xl shadow-lg p-6 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-3 mb-6">
-          <div class="bg-primary/10 p-2 rounded-lg">
-            <i class="fas fa-certificate text-xl text-primary"></i>
-          </div>
-          <h2 class="text-xl font-bold text-primary">Certifications & Training</h2>
-        </div>
-        <div class="flex flex-col space-y-4">
-          <div id="certifications-content" class="flex flex-col space-y-4"></div>
-          <!-- El espacio para futuras certificaciones se añadirá verticalmente -->
-        </div>
-      </section>
-
-      <section id="languages" class="bg-white rounded-xl shadow-lg p-4 mb-8 border border-gray-100">
-        <div class="flex items-center space-x-3 mb-4">
-          <div class="bg-primary/10 p-2 rounded-lg">
-            <i class="fas fa-globe text-xl text-primary"></i>
-          </div>
-          <h2 class="text-xl font-bold text-primary">Language Proficiency</h2>
-        </div>
-        <div id="languages-content" class="flex flex-wrap gap-3"></div>
-      </section>
-    </main>
-  </body>
-
-  <footer class="bg-gray-800 text-white py-6 px-4">
-    <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
-      <h3 class="font-mono text-lg mb-4 md:mb-0">Document Information</h3>
-      <div class="flex flex-col md:flex-row space-y-2 md:space-y-0 md:space-x-6">
-        <p><strong class="text-secondary">Author:</strong> Mariella Lorenzo Suarez</p>
-        <p><strong class="text-secondary">Version:</strong> 1.01</p>
-        <p><strong class="text-secondary">Last Updated:</strong> Aug 2025</p>
-      </div>
-    </div>
-  </footer>
+}
+</script>
+</body>
 </html>
