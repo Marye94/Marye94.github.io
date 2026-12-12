@@ -79,7 +79,10 @@ h2{font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;line-height:1.1;margin
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:14.5px}
 .kv dt{font:500 13px "JetBrains Mono",monospace;color:var(--ame2);padding-top:2px}
 .kv dd{margin:0}
-.art{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.art{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px}
+.art>*{min-width:0}
+.art .m{text-align:right;white-space:nowrap;line-height:1.5}
+@media(max-width:600px){.art{grid-template-columns:minmax(0,1fr)}.art .m{text-align:left;white-space:normal}}
 .art:first-of-type{border-top:0}
 .xp{position:relative;padding-left:64px}
 .xp::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:color-mix(in srgb,var(--ame2) 70%,transparent)}
@@ -141,7 +144,7 @@ body:not(.is-plain) #plain{display:none}
 <div class="card"><h3>Education</h3><div id="edu"></div></div>
 <div class="card"><h3>Environment</h3><dl class="kv" id="env"></dl></div>
 <div class="card"><h3>Dependencies</h3><dl class="kv" id="stack"></dl></div>
-<div class="card"><h3>Artifacts</h3><div class="art"><span>cv-mariella-lorenzo-suarez.pdf</span><a href="data/cv-mariella-lorenzo-suarez.pdf" class="pdf2" download>Download</a></div><div class="art"><span>WES credential evaluation</span><span style="color:var(--soft)">Verified Dec 2026</span></div></div>
+<div class="card"><h3>Artifacts</h3><div class="art"><span>cv-mariella-lorenzo-suarez.pdf</span><a href="data/cv-mariella-lorenzo-suarez.pdf" class="pdf2 m" download>Download</a></div><div class="art"><span>WES credential evaluation</span><span class="m" style="color:var(--soft)">Verified Dec 2026</span></div></div>
 </aside></div></section>
 </main>
 <div id="plain"></div>
@@ -242,8 +245,9 @@ const COS=[{n:'BDA, LLC',d:'Acquired SwagUp.',stage:'Deploy · running',now:1,id
  {n:'Liberty Power',d:'',stage:'Test · passed',ids:['LP']},
  {n:'University of Havana',d:'',stage:'Build · passed',ids:['UH']}];
 $('xp').innerHTML=COS.map(c=>`<article class="co${c.now?' now':''}"><span class="node">${BLD}</span><header class="coh"><h3>${esc(c.n)}</h3><span class="chip">${esc(c.stage)}</span>${c.d?`<p>${esc(c.d)}</p>`:''}</header>${c.ids.map(k=>{const r=R[k];return `<div class="rl" id="log-${esc(k)}"><div class="rh"><h4><i aria-hidden="true">✓</i>${esc(r.role)}</h4><span class="when">${CAL}${esc(r.dates)}</span></div>${r.sub?`<p class="promo">${esc(r.sub)}</p>`:''}<div class="where">${PIN}${esc(r.place)}</div><ul class="bl">${r.items.map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ul></div>`}).join('')}</article>`).join('');
-$('edu').innerHTML=EDU.map((e,i)=>`<div class="art" id="log-edu${i}"><span><b style="font-weight:600">${esc(e.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(e.what)}${e.note?'. '+esc(e.note):''}</span></span><span style="color:var(--soft);white-space:nowrap;font-size:14px">${esc(e.dates.replace(/[A-Za-z]{3} /g,''))}</span></div>`).join('');
-$('gates').innerHTML=GATES.map(g=>`<div class="art" id="log-g${GATES.indexOf(g)}"><span><b style="font-weight:600">${esc(g.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(g.note)}</span></span><span style="color:var(--gold2);white-space:nowrap;font-weight:600">✓ ${esc(g.when)}</span></div>`).join('');
+const shortDates=d=>{const m=d.match(/^(\w{3}) (\d{4}) – (\w{3}) (\d{4})$/);if(!m)return d;return m[2]===m[4]?`${m[1]} – ${m[3]} ${m[2]}`:`${m[2]} – ${m[4]}`};
+$('edu').innerHTML=EDU.map((e,i)=>`<div class="art" id="log-edu${i}"><span><b style="font-weight:600">${esc(e.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(e.what)}${e.note?'. '+esc(e.note):''}</span></span><span class="m" style="color:var(--soft);font-size:14px">${esc(shortDates(e.dates))}</span></div>`).join('');
+$('gates').innerHTML=GATES.map(g=>`<div class="art" id="log-g${GATES.indexOf(g)}"><span><b style="font-weight:600">${esc(g.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(g.note)}</span></span><span class="m" style="color:var(--gold2);font-weight:600">✓ ${esc(g.when)}</span></div>`).join('');
 $('env').innerHTML=`<dt>LOCATION</dt><dd>${esc(P.loc)}</dd>${LANGS.map(l=>`<dt>${esc(l[0].toUpperCase())}</dt><dd>${esc(l[1])}</dd>`).join('')}<dt>LINKEDIN</dt><dd><a href="https://${esc(P.linkedin)}">${esc(P.linkedin)}</a></dd><dt>GITHUB</dt><dd><a href="https://${esc(P.github)}">${esc(P.github)}</a></dd>`;
 $('stack').innerHTML=STACK.map(s=>`<dt>${esc(s[0].toLowerCase())}</dt><dd>${esc(s[1])}</dd>`).join('');
 const jobs=document.querySelectorAll('.job');
