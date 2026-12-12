@@ -164,8 +164,8 @@ const METRICS=[
   {v:"3",u:"",l:"working languages"}
 ];
 const ROLES=[
-  {id:"BDA",org:"BDA Inc. (acquired SwagUp)",role:"Senior Quality Engineer",dates:"Dec 2024 – Present",from:2024.95,to:2027,promo:2026.8,
-   sub:"Promoted from QA Engineer in Oct 2026",place:"Remote · Kitchener, ON",current:true,items:[
+  {id:"BDA",org:"BDA, LLC (SwagUp)",role:"Senior Quality Engineer",dates:"Dec 2024 – Present",from:2024.95,to:2027,
+  place:"Remote · Kitchener, ON",current:true,items:[
     "Design and execute release test strategies for a multi-product commerce platform, with end-to-end traceability from requirements to a managed test repository.",
     "Built and maintain a TypeScript Cypress framework (BDD and classic specs, layered architecture, stable selectors), growing CI-gated coverage from ~16 to ~47 scenarios with scheduled staging and UAT runs.",
     "Automated critical UI and API-failure paths and established frontend testability standards that keep E2E suites maintainable.",
@@ -188,10 +188,13 @@ const ROLES=[
     "Turned user feedback into test case improvements, expanding coverage of high-impact workflows."]},
   {id:"LP",org:"Liberty Power",role:"Consultant QA Engineer",dates:"Apr 2019 – Jan 2021",from:2019.27,to:2021.05,place:"Havana, Cuba",items:[
     "Executed manual functional, exploratory and API testing against acceptance criteria.",
-    "Validated defect fixes with developers and confirmed stability during regression cycles."]}
+    "Validated defect fixes with developers and confirmed stability during regression cycles."]},
+  {id:"UH",org:"University of Havana",role:"Student Assistant",dates:"Sep 2014 – Jul 2017",from:2014.7,to:2017.55,place:"Havana, Cuba · Part-time",items:[
+    "Taught Database Design: extended ER conceptual modeling, logical and physical modeling, and SQL.",
+    "Supported faculty with research for conferences and helped students with academic matters."]}
 ];
 const GATES=[
-  {id:"CTFL",name:"ISTQB Certified Tester Foundation Level (CTFL v4.0)",when:"2024",note:"Credential ID 25-CTFL 4-262809-12",at:2024.5},
+  {id:"CTFL",name:"ISTQB Certified Tester Foundation Level (CTFL v4.0)",when:"2025",note:"Credential ID 25-CTFL 4-262809-12",at:2025.45},
   {id:"CTAL-TAE",name:"ISTQB Advanced Level Test Automation Engineering (CTAL-TAE v2.0)",when:"2026",note:"Certificate No. 26-CTAL-TAE v2-280469-12"}
 ];
 const EDU=[
@@ -204,7 +207,7 @@ const STACK=[
   ["Pipelines","CI/CD for E2E (PR and scheduled runs), GitHub, result reporting to test management"],
   ["Tools","Postman, Swagger, Jira, AIO Tests, SQL, PostgreSQL, C# / .NET"]
 ];
-const LANGS=[["Spanish","Native"],["English","Professional"],["French","Advanced oral"]];
+const LANGS=[["Spanish","Native"],["English","Professional"],["French","Advanced oral (TEF Canada)"]];
 
 function plainCV(){
   const role=r=>`<article class="p-role"><h3>${esc(r.role)} · ${esc(r.org)}</h3><p class="p-meta">${esc(r.dates)} · ${esc(r.place)}${r.sub?' · '+esc(r.sub):''}</p><ul>${r.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></article>`;
@@ -225,18 +228,19 @@ $('sum').textContent=P.summary;
 $('meta').innerHTML=METRICS.map(m=>`<div><b>${esc(m.v)}${m.u?' '+esc(m.u):''}</b><span>${esc(m.l)}</span></div>`).join('');
 const R=Object.fromEntries(ROLES.map(r=>[r.id,r]));
 const STAGES=[
- {n:'Build',d:'2012 – 2018',jobs:[{k:'edu0',t:'University of Havana',s:'Licenciado in Computer Science'}]},
+ {n:'Build',d:'2012 – 2018',jobs:[{k:'edu0',t:'University of Havana',s:'Licenciado in Computer Science'},{k:'UH',t:'University of Havana',s:'Student Assistant'}]},
  {n:'Test',d:'2019 – 2021',jobs:[{k:'LP',t:'Liberty Power',s:'Consultant QA Engineer'}]},
  {n:'Integrate',d:'2021 – 2024',jobs:[{k:'SWQ',t:'SwagUp',s:'QA Engineer'},{k:'SDA',t:'SwagUp',s:'Service Desk Analyst'},{k:'SWE',t:'SwagUp',s:'Software Engineer'}]},
- {n:'Certify',d:'2024 – 2026',jobs:[{k:'edu1',t:'Codemify',s:'QA Bootcamp'},{k:'g0',t:'ISTQB CTFL v4.0',s:'Gate passed · 2024',gate:1},{k:'g1',t:'ISTQB CTAL-TAE v2.0',s:'Gate passed · 2026',gate:1}]},
- {n:'Deploy',d:'2024 – now',jobs:[{k:'BDA',t:'BDA Inc. (SwagUp)',s:'Senior Quality Engineer',live:1}]}];
+ {n:'Certify',d:'2024 – 2026',jobs:[{k:'edu1',t:'Codemify',s:'QA Bootcamp'},{k:'g0',t:'ISTQB CTFL v4.0',s:'Gate passed · 2025',gate:1},{k:'g1',t:'ISTQB CTAL-TAE v2.0',s:'Gate passed · 2026',gate:1}]},
+ {n:'Deploy',d:'2024 – now',jobs:[{k:'BDA',t:'BDA, LLC (SwagUp)',s:'Senior Quality Engineer',live:1}]}];
 $('stages').innerHTML=STAGES.map(s=>`<div class="stage"><div class="sh"><b>${esc(s.n)}</b><span>${esc(s.d)}</span></div>${s.jobs.map(j=>`<button type="button" class="job${j.gate?' gate':''}${j.live?' live':''}" data-k="${esc(j.k)}"><span class="ic"><span>✓</span></span><span><b>${esc(j.t)}</b><small>${esc(j.s)}</small>${j.live?'<span class="live-tag">Running</span>':''}</span></button>`).join('')}</div>`).join('');
 const CAL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
 const PIN='<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
 const BLD='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 2h11v20H5zM8 5v2h2V5zm3 0v2h2V5zM8 9v2h2V9zm3 0v2h2V9zM8 13v2h2v-2zm3 0v2h2v-2zm-1 5v4h3v-4zM17 8h3v14h-3z"/></svg>';
-const COS=[{n:'BDA Inc.',d:'Acquired SwagUp.',stage:'Deploy · running',now:1,ids:['BDA']},
+const COS=[{n:'BDA, LLC',d:'Acquired SwagUp.',stage:'Deploy · running',now:1,ids:['BDA']},
  {n:'SwagUp',d:'SwagUp is a platform that provides a seamless experience for businesses to create and distribute branded merchandise.',stage:'Integrate · passed',ids:['SWQ','SWE','SDA']},
- {n:'Liberty Power',d:'',stage:'Test · passed',ids:['LP']}];
+ {n:'Liberty Power',d:'',stage:'Test · passed',ids:['LP']},
+ {n:'University of Havana',d:'',stage:'Build · passed',ids:['UH']}];
 $('xp').innerHTML=COS.map(c=>`<article class="co${c.now?' now':''}"><span class="node">${BLD}</span><header class="coh"><h3>${esc(c.n)}</h3><span class="chip">${esc(c.stage)}</span>${c.d?`<p>${esc(c.d)}</p>`:''}</header>${c.ids.map(k=>{const r=R[k];return `<div class="rl" id="log-${esc(k)}"><div class="rh"><h4><i aria-hidden="true">✓</i>${esc(r.role)}</h4><span class="when">${CAL}${esc(r.dates)}</span></div>${r.sub?`<p class="promo">${esc(r.sub)}</p>`:''}<div class="where">${PIN}${esc(r.place)}</div><ul class="bl">${r.items.map(t=>`<li><span>${esc(t)}</span></li>`).join('')}</ul></div>`}).join('')}</article>`).join('');
 $('edu').innerHTML=EDU.map((e,i)=>`<div class="art" id="log-edu${i}"><span><b style="font-weight:600">${esc(e.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(e.what)}${e.note?'. '+esc(e.note):''}</span></span><span style="color:var(--soft);white-space:nowrap;font-size:14px">${esc(e.dates.replace(/[A-Za-z]{3} /g,''))}</span></div>`).join('');
 $('gates').innerHTML=GATES.map(g=>`<div class="art" id="log-g${GATES.indexOf(g)}"><span><b style="font-weight:600">${esc(g.name)}</b><br><span style="color:var(--soft);font-size:13.5px">${esc(g.note)}</span></span><span style="color:var(--gold2);white-space:nowrap;font-weight:600">✓ ${esc(g.when)}</span></div>`).join('');
